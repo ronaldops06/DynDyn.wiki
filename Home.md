@@ -1,0 +1,4 @@
+<h1 align="center">SageMoney</h1>
+Documentação destinada ao aplicativo **SageModey**. Essa documentação é dividida em dois tópicos principais: Negócio e Técnico, e estes são divididos em mais dois tópicos para cada um: Front-end (aplicativo) e Back-end (API Rest).
+
+Na documentação de negócio são apresentadas todas as regras que dizem respeito ao funcionamento da aplicação, parâmetros, formatos, entre outros. Já a documentação técnica, como o nome já diz, diz respeito a tudo que for relacionado às particularidades técnicas, podendo ser: instalações de ambientes, bibliotecas utilizadas e qual a finalidade, configurações, boas práticas, convenções de código, entre outros.
