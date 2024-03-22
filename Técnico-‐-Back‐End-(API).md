@@ -1,26 +1,53 @@
 # Ciclo de Codificação
 A implementação de cada domínio segue o ciclo descrito a seguir, tendo como base o conceito DDD para implementação.
 
-## Api.Data.Test
+## Ciclo 01: Camada Data
+### Api.Data.Test
 Incluir a pasta do domínio, caso não exista, e as classes "DominioCrudComplete" e "DominioExecuteGetAll".
 
 > [!Atenção]
 > Nesse momento o código não irá compilar pois não há implementação para as classes instanciadas.
 
-## Api.Domain
-### Entities
+### Api.Domain
+#### Entities
 Incluir a classe "DominioEntity" com os respectivos campos para esse domínio.
 
-### Repository
+#### Repository
 Incluir a interface "IDominioRepository", com os método específicos (que não existem na base).
 
-## Api.Data
-### Mapping
+### Api.Data
+#### Mapping
 Incluir a classe "DominioMap" com os respectivos campos para esse domínio.
 
-### Context
+#### Context
 Na classe já existente "SomniaContext", incluir os mapeamentos criados anteriormente.
 
-### Repository
+#### Repository
 Incluir a classe "DominioRepository" estendendo a classe "BaseRepository" e implementando a interface "IAccountRepository".
 
+## Ciclo 02: Camada Service
+### Api.Service.Test
+#### AutoMapper
+Incluir a classe para teste de mapeamento dos objetos do respectivo domínio, estendendo "BaseTestService". Nessa etapa terá os mapeamentos da camada de services (Model) para data (Entity) e vice-versa.
+
+#### Pasta do Domínio
+Incluir a pasta para o domínio a ser implementado.
+Na pasta criada, incluir a classe base "DominioTest" e estendendo ela, as demais classes: "WhenExecuteCreate", "WhenExecuteUpdate", "WhenExecuteGet" e "WhenExecuteDelete".
+
+> [!Atenção]
+> Nesse momento o código não irá compilar pois não há implementação para as classes instanciadas.
+
+### Api.Domain
+#### Models
+Incluir a classe de modelo para o domínio com o padrão "DominioModel", estendendo "BaseModel".
+
+#### Interfaces.Services
+Criar a interface com os métodos específicos do domínio em questão, com o nome "IDominioService", estendendo a interface base "IService" (se utilizar os mesmo métodos).
+
+### Api.CrossCutting
+#### Mappings
+Na classe já existente "EntityToModelProfile", incluir o mapeamento do Model para Entity para o respectivo domínio.
+
+### Api.Service
+#### Services
+Incluir a classe para o domínio "DominioSerivice" implementando a interface "IDominioService", criada anteriormente
