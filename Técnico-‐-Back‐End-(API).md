@@ -25,6 +25,10 @@ Na classe já existente "SomniaContext", incluir os mapeamentos criados anterior
 #### Repository
 Incluir a classe "DominioRepository" estendendo a classe "BaseRepository" e implementando a interface "IAccountRepository".
 
+### Api.CrossCutting
+#### DependencyInjection
+Na classe já existente "ConfigureRepository" incluir a injeção de dependência para a interface e classe criada anteriormente.
+
 ## Ciclo 02: Camada Service
 ### Api.Service.Test
 #### AutoMapper
@@ -32,7 +36,7 @@ Incluir a classe para teste de mapeamento dos objetos do respectivo domínio, es
 
 #### Pasta do Domínio
 Incluir a pasta para o domínio a ser implementado.
-Na pasta criada, incluir a classe base "DominioTest" e estendendo ela, as demais classes: "WhenExecuteCreate", "WhenExecuteUpdate", "WhenExecuteGet" e "WhenExecuteDelete".
+Na pasta criada, incluir a classe base "DominioTest" estendendo "BaseTestService" e estendendo ela nas demais classes: "WhenExecuteCreate", "WhenExecuteUpdate", "WhenExecuteGet" e "WhenExecuteDelete".
 
 > [!Atenção]
 > Nesse momento o código não irá compilar pois não há implementação para as classes instanciadas.
@@ -50,4 +54,47 @@ Na classe já existente "EntityToModelProfile", incluir o mapeamento do Model pa
 
 ### Api.Service
 #### Services
-Incluir a classe para o domínio "DominioSerivice" implementando a interface "IDominioService", criada anteriormente
+Incluir a classe para o domínio "DominioService" implementando a interface "IDominioService", criada anteriormente
+
+### Api.CrossCutting
+#### DependencyInjection
+Na classe já existente "ConfigureService" incluir a injeção de dependência para a interface e classe criada anteriormente.
+
+## Ciclo 03: Camada Application
+### Api.Application.Test
+#### AutoMapper
+Incluir a classe para teste de mapeamento dos objetos do respectivo domínio, estendendo "BaseTestApplication". Nessa etapa terá os mapeamentos da camada de application (Dto) para services (Model) e vice-versa.
+
+#### Pasta do Domínio
+Incluir a pasta para o domínio a ser implementado.
+Na pasta criada, incluir pastas com as respectivas classes conforme abaixo:
+* WhenRequestCreate
+    * ReturnBadRequest
+    * ReturnCreated
+* WhenRequestUpdate
+    * ReturnBadRequest
+    * ReturnDeleted
+* WhenRequestGet
+    * ReturnBadRequest
+    * ReturnGet
+* WhenRequestGetAll
+    * ReturnBadRequest
+    * ReturnGetAll
+* WhenRequestDelete
+    * ReturnBadRequest
+    * ReturnUpdated
+
+> [!Atenção]
+> Nesse momento o código não irá compilar pois não há implementação para as classes instanciadas.
+
+### Api.Domain
+#### Dtos
+Incluir a pasta para o domínio e as classes (dto) de request e response para o domínio, com o padrão "DominioRequestDto" e "DominioResponseDto", estendendo "BaseDto".
+
+### Api.CrossCutting
+#### Mappings
+Na classe já existente "DtoToModelProfile", incluir o mapeamento do Dto para Model para o respectivo domínio.
+
+### Api.Application
+#### V1.Controllers
+Incluir a controller para gerenciamento das requisições, com o padrão "DominioController" estendendo de "ControllerBase".
