@@ -36,6 +36,7 @@ Incluir a classe para teste de mapeamento dos objetos do respectivo domínio, es
 
 #### Pasta do Domínio
 Incluir a pasta para o domínio a ser implementado.
+
 Na pasta criada, incluir a classe base "DominioTest" estendendo "BaseTestService" e estendendo ela nas demais classes: "WhenExecuteCreate", "WhenExecuteUpdate", "WhenExecuteGet" e "WhenExecuteDelete".
 
 > [!Atenção]
@@ -67,7 +68,10 @@ Incluir a classe para teste de mapeamento dos objetos do respectivo domínio, es
 
 #### Pasta do Domínio
 Incluir a pasta para o domínio a ser implementado.
-Na pasta criada, incluir pastas com as respectivas classes conforme abaixo:
+
+Na pasta criada, incluir a classe "BaseTestDominio", estendendo "BaseTestApplication", e com a implementação dos objetos necessários para os testes.
+
+Ainda na pasta, incluir pastas com as respectivas classes conforme abaixo (todas as classes devem estender "BaseTestDominio"):
 * WhenRequestCreate
     * ReturnBadRequest
     * ReturnCreated
@@ -98,3 +102,13 @@ Na classe já existente "DtoToModelProfile", incluir o mapeamento do Dto para Mo
 ### Api.Application
 #### V1.Controllers
 Incluir a controller para gerenciamento das requisições, com o padrão "DominioController" estendendo de "ControllerBase".
+
+## Ciclo 04: Todas as camadas (Teste de Integração)
+### Api.Integration.Test
+#### Pasta do Domínio
+
+Incluir a pasta para o domínio a ser implementado.
+
+Na pasta criada, incluir a classe "BaseTestDominio", estendendo "BaseIntegration", e com a implementação dos objetos necessários para os testes.
+
+Incluir a classe "WhenRequestDominio" estendendo "BaseTestDominio" e implementando todos os testes de integração necessários.
