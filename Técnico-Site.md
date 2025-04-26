@@ -55,7 +55,9 @@ Processo de publicação do sitemap:
 
 1. Após gerar o sitemap o arquivo deve ser colocado no repositório do site (deve estar disponível ao acessá-lo diretamente pelo site/navegador). Para o sagemoney foi colocado em "~/docs/sitemap.xml";
 2. Em seguida deve ser informado no "Google Search Console" da seguinte maneira:
+
 2.1. No portal [Google Search Console](https://search.google.com/search-console) pesquisar pelo site;
+
 2.2. Em seguida, na aba "Indexação" e em "Sitemaps", adicionar o link para o arquivo sitemap gerado anteriormente;
 
 ## Monitoramento
@@ -83,7 +85,8 @@ Se já tiver a conta configurada siga os seguintas passos:
 ~~~
 
 > [!WARNING]
-> (Substitua G-XXXXXXXXXX pelo seu código real.).
+> Substitua G-XXXXXXXXXX pelo seu código real.
+>
 > O ID de medição não é secreto, mas evite expor em ambientes de teste se você for medir dados reais de produção.
 
 > [!NOTE]
