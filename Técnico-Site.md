@@ -11,21 +11,22 @@ Outro ponto importante é que, como não é utilizado um provedor para o domíni
 2. Em "Domínios", clicar no domínio criado para o site;
 3. Na página que abre, acessar a área "DNS"
 
-> [!Atenção]
+> [!WARNING]
 > Se já estiver usando o DNS do "Registro.BR" irá aparecer o texto "Você está utilizando os servidores DNS do Registro.br", caso contrário será necessário alterar para utilizar.
 
 4. Em "CONFIGURA ZONA DNS", adicionar os dados conforme abaixo
 
-|TIPO|NOME|DADOS|
-|A|sagemoney.com.br|185.199.108.153|
-|A|sagemoney.com.br|185.199.109.153|
-|A|sagemoney.com.br|185.199.110.153|
-|A|sagemoney.com.br|185.199.111.153|
+TIPO|NOME|DADOS
+-|----------------|---------------
+A|sagemoney.com.br|185.199.108.153
+A|sagemoney.com.br|185.199.109.153
+A|sagemoney.com.br|185.199.110.153
+A|sagemoney.com.br|185.199.111.153
 
-> [!Nota]
+> [!NOTE]
 > Esses endereços IP são os padrões do GitHub Pages.
 
-> [!Atenção]
+> [!WARNING]
 > Após a configuração acima pode demorar algumas horas para que o domínio esteja disponível, o tempo é indicado pelo Registro.BR.
 
 ## Hospedagem
@@ -39,7 +40,7 @@ O site está hospedado no GitHub Pages, para isso foi criado o repositório "sag
 3. Em "Branch" selecionar a branch a ser considerada no deploy, no caso foi selecionada "main" e o repositório onde o "index.html" principal está armazenado, sendo "/(root)" para o SageMoney;
 4. Em "Custom domain" selecionar o domínio para o site, sendo informado o "sagemoney.com.br. 
 
-> [!Atenção]
+> [!WARNING]
 > Ao salvar a alteração do domínio, este é validado se está acessível e se não estiver não será possível salvar, por este motivo, ele precisa já estar configurado no provedor ou no Registro.Br;
 
 Com estas configurações sempre que fizer um commit no repositório a alteração já é publicada no site, mas para monitorar a pipeline de implantação é possível em "Actions" do repositório.
@@ -81,9 +82,9 @@ Se já tiver a conta configurada siga os seguintas passos:
 </script>
 ~~~
 
-[!Atenção]
+> [!WARNING]
 > (Substitua G-XXXXXXXXXX pelo seu código real.).
 > O ID de medição não é secreto, mas evite expor em ambientes de teste se você for medir dados reais de produção.
 
-[!Note]
+> [!NOTE]
 > Sempre insira esse script logo no início do <head> da sua página para capturar o máximo de interações.
