@@ -1,8 +1,161 @@
 # DevOps - Back-End (API)
 Configurações para implementação específicas do Back-End (API)
 
-## Configurações no Servidor
+## Configuração de Domínio (DNS)
 
+[Registro.Br](https://registro.br/)
+
+Para ter um subdomínio para a API foi feito o registro desse em [Registro.Br](https://registro.br/), abaixo do domínio já existente sagemoney.com.br.
+
+> [!WARNING]
+> Antes das configurações a seguir já deverão ter sido feitas as configurações [Configuração de Domínio (DNS)](DevOps---Site#configuracao-de-dominio-(dns)) do site.
+
+Como não é utilizado um provedor para o domínio, o DNS é configurado no próprio Registro.BR, sendo realizado da seguinte forma:
+
+1. No menu principal (ao lado do nome do usuário), clicar em "Painel";
+2. Em "Domínios", clicar no domínio criado para o site;
+3. Na página que abre, acessar a área "DNS"
+4. Em "CONFIGURA ZONA DNS", adicionar os dados conforme abaixo
+
+TIPO|NOME|DADOS
+-|----------------|---------------
+A|api.sagemoney.com.br|<IP Público da instância EC2 (AWS)>
+
+> [!NOTE]
+> Substituir "IP Público da instância EC2 (AWS)" pelo IP da instância.
+
+> [!WARNING]
+> Após a configuração acima pode demorar alguns minutos ou até horas para que o domínio esteja disponível (geralmente é rápido).
+
+## Configurações no Servidor
+Para publicar a aplicação será necessário instalar o "dotnet" para rodar a aplicação internamente através do Kestrel e o "Nginx" para realizar o proxy reverso, disponibilizando-a externamente.
+
+### Dotnet
+1. Realizar o download do sdk.
+   ```
+   wget https://download.visualstudio.microsoft.com/download/pr/6f4d628c-903a-4c54-8e78-584ac3fad3e9/35c386c099e48775ba50df7bb3dfd93a/aspnetcore-runtime-6.0.36-linux-x64.tar.gz
+   ```
+
+   > [!NOTE]
+   > A versão deverá ser de acordo com a que foi utilizada com base para desenvolvimento da aplicação.
+
+2. Transferir para o diretório de instalação.
+   ```
+   tar -vzxf aspnetcore-runtime-6.0.36-linux-x64.tar.gz
+   ```
+   ```
+   sudo mkdir /usr/lib/dotnet
+   sudo mv dotnet /usr/lib/dotnet/dotnet
+   sudo mv host /usr/lib/dotnet/host
+   sudo mv shared /usr/lib/dotnet/shared
+   ```
+   
+3. Instalar biblioteca.
+
+   ```
+   sudo apt update
+   sudo apt install libicu-dev
+   ```
+
+### Serviço para a aplicação (dotnet)
+Para rodar sua aplicação de forma automática no Linux (iniciar com o sistema, reiniciar se cair, etc.), você cria um serviço systemd.
+
+1. Gerar o arquivo de configuração para o serviço.
+   ```
+   sudo nano /etc/systemd/system/sagemoney.service
+   ```
+   Colar o conteúdo:
+   ~~~Bash
+   [Unit]
+   Description=Aplicação .NET
+   After=network.target
+
+   [Service]
+   WorkingDirectory=/home/ubuntu/sagemoney
+   ExecStart=/home/ubuntu/sagemoney/Application
+   Restart=always
+   RestartSec=10
+   SyslogIdentifier=dotnet-sagemoney
+   User=www-data
+   Environment=ASPNETCORE_ENVIRONMENT=Production
+   Environment=DATABASE=POSTGRES
+   Environment=ASPNETCORE_URLS=http://localhost:5000
+   Environment=DB_CONNECTION=Host=<host>;Username=<usuário banco>;Password=<senha banco>;D>Environment=Seconds=28800
+   Environment=Issuer=ExemploIssuer
+   Environment=Audience=ExemploAudience
+
+   [Install]
+   WantedBy=multi-user.target
+   ~~~
+   > [!NOTE]
+   > Substituir as informações de acesso ao banco pelas informações reais de acesso.   
+
+2. Executar os comandos para rodar a aplicação
+   ```
+   sudo systemctl daemon-reload
+   sudo systemctl start sagemoney
+   sudo systemctl enable sagemoney
+   ```
+   > [!NOTE]
+   > Use logs para monitorar erros `journalctl -u sagemoney.service`.
+
+### Nginx
+1. Instalar usando o comando:
+   ```
+   sudo apt install nginx
+   ```
+2. Iniciar o serviço
+   ```
+   sudo systemctl start nginx
+   ```
+3. Liberar no firewall
+   ```
+   sudo ufw allow 'Nginx Full'
+   ```
+
+### Criar configuração do site para a aplicação .NET (Nginx)
+1. Gerar arquivo de configuração
+  ```
+  sudo nano /etc/nginx/sites-available/sagemoney
+  ```
+  Incluir o conteúdo:
+  ~~~Bash
+  server {
+      listen 80;
+      server_name api.sagemoney.com.br;
+
+      location / {
+          proxy_pass http://localhost:5000;
+          proxy_http_version 1.1;
+          proxy_set_header Upgrade $http_upgrade;
+          proxy_set_header Connection 'upgrade';
+          proxy_set_header Host $host;
+          proxy_cache_bypass $http_upgrade;
+      }
+  }
+  ~~~
+
+2. Crie o link simbólico
+  ```
+  sudo ln -s /etc/nginx/sites-available/sagemoney /etc/nginx/sites-enabled/
+  ```
+3. Teste se o Nginx está configurado corretamente
+  ```
+  sudo nginx -t
+  ```
+4. Se estiver tudo OK
+  ```
+  sudo systemctl reload nginx
+  ```
+### Configurar HTTPS (Let's Encrypt)
+1. Instalar o programa Certbot para usar HTTPS
+   ```
+   sudo apt install certbot python3-certbot-nginx
+   ```
+2. Gerar e configurar certificado com o Nginx
+   ```
+   sudo certbot --nginx -d api.sagemoney.com.br
+   ```
 ## Deploy Direto
 
 ### Gerar Build
@@ -35,6 +188,8 @@ Os arquivos transferidos devem ser colocados na pasta /home/ubuntu/sagemoney (~/
 Após colocar os arquivos na pasta, deve-se executar os dois comando abaixo para reiniciar o serviço que roda a aplicação e o Nginx, respectivamente:
 
 ```
+sudo systemctl daemon-reload
+
 sudo systemctl restart sagemoney.service
 
 sudo systemctl restart nginx
