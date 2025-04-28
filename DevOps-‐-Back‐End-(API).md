@@ -26,7 +26,7 @@ sudo scp -i ~/.ssh/sagemoney-aws.pem publicacao.zip ubuntu@ec2-54-232-38-161.sa-
 > Este comando realiza a cópia via SSH usando a chave pública para autenticação, dessa forma, a chave precisa ter sido gerada e precisa estar na pasta correta.
 
 > [!WARNING]
-> O host para o servidor pode ter sido alterado, pois é alterado sempre que a instância do EC2 (AWS) é reiniciada, nesse caso deve-se pegar o novo acesso nas instâncias conforme descrito em [Conectar na Instância](DevOps-‐-AWS/#conectar-na-instancia);
+> O host para o servidor pode ter sido alterado, pois é alterado sempre que a instância do EC2 (AWS) é reiniciada, nesse caso deve-se pegar o novo acesso nas instâncias conforme descrito em [Conectar na Instância](DevOps-‐-AWS#conectar-na-instancia);
 
 ### Publicação no Servidor
 
