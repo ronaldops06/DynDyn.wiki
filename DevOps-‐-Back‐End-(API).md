@@ -8,7 +8,7 @@ Configurações para implementação específicas do Back-End (API)
 Para ter um subdomínio para a API foi feito o registro desse em [Registro.Br](https://registro.br/), abaixo do domínio já existente sagemoney.com.br.
 
 > [!WARNING]
-> Antes das configurações a seguir já deverão ter sido feitas as configurações [Configuração de Domínio (DNS)](DevOps---Site#configuracao-de-dominio-dns) do site.
+> Antes das configurações a seguir já deverão ter sido feitas as configurações [Configuração de Domínio (DNS)](DevOps---Site#configuração-de-domínio-dns) do site.
 
 Como não é utilizado um provedor para o domínio, o DNS é configurado no próprio Registro.BR, sendo realizado da seguinte forma:
 
