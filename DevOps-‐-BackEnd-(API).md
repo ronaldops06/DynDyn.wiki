@@ -1,1 +1,0 @@
-# Configurações para implementação específicas do BackEnd (API)
