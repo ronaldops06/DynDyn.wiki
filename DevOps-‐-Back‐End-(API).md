@@ -156,7 +156,8 @@ Para rodar sua aplicação de forma automática no Linux (iniciar com o sistema,
    ```
    sudo certbot --nginx -d api.sagemoney.com.br
    ```
-## Deploy Direto
+## Deploy Direto Manual (Obsoleto)
+Um deploy direto é a publicação direto no servidor, sem a utilização de docker, docker swarm, kubernets, etc.
 
 ### Gerar Build
 
@@ -199,3 +200,10 @@ sudo systemctl restart nginx
 > Para executar os comandos acima é necessário estar conectado no servidor via SSH, para isso use o seguinte comando:
 >
 > sudo ssh -i ~/.ssh/sagemoney-aws.pem ubuntu@ec2-54-232-38-161.sa-east-1.compute.amazonaws.com
+
+## Deploy Direto Automatizado
+A partir do dia 28/04/2025 todas os commits na pasta "./server_v2" do repositório irão disparar a pipeline que irá publicar as alterações na instância EC2 (AWS).
+
+A configurações da pipeline podem ser encontradas no arquivo "./.github/workflows/deploy.yml".
+
+Para acompanhar a execução da pipeline, erros e status, deve-se acessar a aba "Actions" do repositório no GitHub.
