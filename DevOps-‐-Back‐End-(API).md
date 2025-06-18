@@ -207,3 +207,8 @@ A partir do dia 28/04/2025 todas os commits na pasta "./server_v2" do repositór
 A configurações da pipeline podem ser encontradas no arquivo "./.github/workflows/deploy.yml".
 
 Para acompanhar a execução da pipeline, erros e status, deve-se acessar a aba "Actions" do repositório no GitHub.
+
+## Configuração do Servidor SMTP
+
+É necessário um servidor SMTP para o envio de e-mails pelo back-end, estes são usados para configuração de cadastro de usuário ou recuperação de senha.
+Para isso foi utilizado o [Amazon SES Console](https://console.aws.amazon.com/ses).
