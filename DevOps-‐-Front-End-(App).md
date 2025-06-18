@@ -103,6 +103,6 @@ Na página inicial, clicar no aplicativo "SageMoney".
 > Atualmente existem duas versões, a primeira da faixa "Teste interno" e a segunda da faixa "Teste fechado - Alpha", a que está sendo trabalhada atualmente é a da faixa "Teste fechado - Alpha". Esta versão só é disponibilizada para usuários testers (em Faixa > Testadores).
 
 > [!WARNING]
-> Todo o processo descrito em [Alteração da Versão (Teste)](#alteração-da-versão-(-teste-)) é válido enquanto o APP estiver em validação interna, pois até mesmo as notas da versão são utilizadas sempre da primeira versão. Quando o APP seguir para produção esse processo deve ser revisado e ajustado conforme o novo cenário.
+> Todo o processo descrito em [Alteração da Versão (Teste)](#alteração-da-versão-teste) é válido enquanto o APP estiver em validação interna, pois até mesmo as notas da versão são utilizadas sempre da primeira versão. Quando o APP seguir para produção esse processo deve ser revisado e ajustado conforme o novo cenário.
 
 
