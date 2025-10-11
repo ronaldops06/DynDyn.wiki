@@ -8,9 +8,10 @@ Esse projeto utiliza o pacote "Hangfire.AspNetCore" para gerenciar todo os servi
 Para que o cada serviço do Worker sejam de fato executados, é necessário seguir a seguinte estrutura:
 
 ```
-Data/
-├── Repository/
-│   ├── ImplementacaoRepository -(implements)-> IImplementacaoRepository
+├── Data/
+│   ├── Repository/
+│   │   ├── ImplementacaoRepository.cs -(implements)-> IImplementacaoRepository
+│   ├── WorderContext.cs
 ├── Interfaces/
 │   ├── IWorkerTask.cs
 │   ├── IImplementacaoService.cs
@@ -18,7 +19,7 @@ Data/
 ├── Services/
 │   ├── ImplementacaoService.cs -(implements)-> IImplementacaoService
 ├── Worker/  
-│   ├── BaseWorker -(implements)-> IWorkerTask  
+│   ├── BaseWorker.cs -(implements)-> IWorkerTask  
 │   ├── ImplementacaoWorker.cs -(extends)-> BaseWorker
 ```
 
