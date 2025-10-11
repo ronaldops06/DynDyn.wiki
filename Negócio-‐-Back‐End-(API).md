@@ -1,3 +1,8 @@
+# Configurações
+# Notificações
+Será possível fazer as seguintes configurações de notificações:
+- **Transações para o Dia**: Indica se irá receber notificações de transações com vencimento para o dia;
+
 # Transações
 ## Geração de Recorrência
 Será necessário que seja passada uma data base que será utilizada para saber o mês de referência, para onde as trasações recorrentes serão geradas.
