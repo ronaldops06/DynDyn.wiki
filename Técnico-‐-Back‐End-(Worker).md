@@ -7,27 +7,20 @@ Esse projeto utiliza o pacote "Hangfire.AspNetCore" para gerenciar todo os servi
 
 Para que o cada serviço do Worker sejam de fato executados, é necessário seguir a seguinte estrutura:
 
-:open_file_folder: Data
-
-    :open_file_folder: Repository
-
-            ImplementacaoRepository -(implements)-> IImplementacaoRepository
-
-    :open_file_folder: Interfaces
-
-        IWorkerTask.cs
-        IImplementacaoService.cs
-        IImplementacaoRepository.cs
-
-    :open_file_folder: Services
-
-        ImplementacaoService.cs -(implements)-> IImplementacaoService
-
-    :open_file_folder: Worker
-        
-        BaseWorker -(implements)-> IWorkerTask
-            
-        ImplementacaoWorker.cs -(extends)-> BaseWorker
+```
+Data/
+├── Repository/
+│   ├── ImplementacaoRepository -(implements)-> IImplementacaoRepository
+├── Interfaces/
+│   ├── IWorkerTask.cs
+│   ├── IImplementacaoService.cs
+│   ├── IImplementacaoRepository.cs
+├── Services/
+│   ├── ImplementacaoService.cs -(implements)-> IImplementacaoService
+├── Worker/  
+│   ├── BaseWorker -(implements)-> IWorkerTask  
+│   ├── ImplementacaoWorker.cs -(extends)-> BaseWorker
+```
 
 Na classe base Program.cs, deve-se realizar a chamada do método RecurringJob.AddOrUpdate com o generics para a task (ImplementacaoWorkerTask), um nome específico para a tarefa, o método da task a ser executado e a configuração da recorrência/tempo.
 
