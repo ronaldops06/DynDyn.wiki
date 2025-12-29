@@ -39,7 +39,7 @@ Para publicar a aplicação será necessário instalar o "dotnet" para rodar a a
    > [!NOTE]
    > A versão deverá ser de acordo com a que foi utilizada com base para desenvolvimento da aplicação.
 
-2. Transferir para o diretório de instalação.
+2. Descompactar e transferir para o diretório de instalação.
    ```
    tar -vzxf aspnetcore-runtime-6.0.36-linux-x64.tar.gz
    ```
@@ -120,20 +120,42 @@ Para rodar sua aplicação de forma automática no Linux (iniciar com o sistema,
   ```
   Incluir o conteúdo:
   ~~~Bash
-  server {
+   server {
       listen 80;
+      listen [::]:80;
       server_name api.sagemoney.com.br;
 
+      # Redireciona tudo no HTTP para HTTPS
       location / {
-          proxy_pass http://localhost:5000;
-          proxy_http_version 1.1;
-          proxy_set_header Upgrade $http_upgrade;
-          proxy_set_header Connection 'upgrade';
-          proxy_set_header Host $host;
-          proxy_cache_bypass $http_upgrade;
+         return 301 https://$host$request_uri;
       }
-  }
-  ~~~
+   }
+
+   server {
+      listen 443 ssl http2;
+      listen [::]:443 ssl http2;
+      server_name api.sagemoney.com.br;
+
+      # Certificados que o Certbot vai gerar:
+      ssl_certificate /etc/letsencrypt/live/api.sagemoney.com.br/fullchain.pem;
+      ssl_certificate_key /etc/letsencrypt/live/api.sagemoney.com.br/privkey.pem;
+
+      # Configurações de segurança recomendadas
+      include /etc/letsencrypt/options-ssl-nginx.conf;
+      ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+      # Reverse Proxy para a API .NET rodando internamente
+      location / {
+         proxy_pass         http://127.0.0.1:5000;
+         proxy_http_version 1.1;
+
+         proxy_set_header   Host $host;
+         proxy_set_header   X-Real-IP $remote_addr;
+         proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+         proxy_set_header   X-Forwarded-Proto $scheme;
+      }
+   }
+   ~~~
 
 2. Crie o link simbólico
   ```
@@ -212,3 +234,72 @@ Para acompanhar a execução da pipeline, erros e status, deve-se acessar a aba 
 
 É necessário um servidor SMTP para o envio de e-mails pelo back-end, estes são usados para configuração de cadastro de usuário ou recuperação de senha.
 Para isso foi utilizado o [Amazon SES Console](https://console.aws.amazon.com/ses).
+
+# DevOps - Back-End (Worker)
+
+## Configurações no Servidor
+
+Para publicar a aplicação será necessário instalar o "dotnet" para rodar a aplicação internamente através do Kestrel.
+
+### Dotnet
+1. Realizar o download do sdk.
+   ```
+   wget https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.20/aspnetcore-runtime-8.0.20-linux-x64.tar.gz
+   ```
+
+   > [!NOTE]
+   > A versão deverá ser de acordo com a que foi utilizada com base para desenvolvimento da aplicação.
+
+2. Descompactar e transferir para o diretório de instalação.
+   ```
+   tar -vzxf aspnetcore-runtime-8.0.20-linux-x64.tar.gz
+   ```
+   
+   > [!WARNING]
+   > Todos os caminhos abaixo são relativos, avalie cada caminho pois pode ser que não sejam necessários ou deverão sofrer uma leve alteração, a depenter, inclusive, da instalação feita em [Dotnet (API)](#dotnet).
+
+   ```
+   sudo mkdir /usr/lib/dotnet
+   sudo mv dotnet /usr/lib/dotnet/dotnet
+   sudo mv host /usr/lib/dotnet/host
+   sudo mv shared /usr/lib/dotnet/shared
+   ```
+
+### Serviço para a aplicação (dotnet)
+Para rodar sua aplicação de forma automática no Linux (iniciar com o sistema, reiniciar se cair, etc.), você cria um serviço systemd.
+
+1. Gerar o arquivo de configuração para o serviço.
+   ```
+   sudo nano /etc/systemd/system/worker.service
+   ```
+   Colar o conteúdo:
+   ~~~Bash
+   [Unit]
+   Description=Aplicação .NET
+   After=network.target
+
+   [Service]
+   WorkingDirectory=/home/ubuntu/worker
+   ExecStart=/home/ubuntu/worker/Worker.Service
+   Restart=always
+   RestartSec=10
+   SyslogIdentifier=dotnet-worker
+   User=www-data
+   Environment=DOTNET_ENVIRONMENT=Production
+   Environment=DB_CONNECTION=Host=<host>;Username=<usuário banco>;Password=<senha banco>;D>Environment=Seconds=28800
+   Environment=GOOGLE_APPLICATION_CREDENTIALS="<Caminho para o arquivo de configuração da autenticação>"
+
+   [Install]
+   WantedBy=multi-user.target
+   ~~~
+   > [!NOTE]
+   > Substituir as informações de acesso ao banco pelas informações reais de acesso.   
+
+2. Executar os comandos para rodar a aplicação
+   ```
+   sudo systemctl daemon-reload
+   sudo systemctl start worker
+   sudo systemctl enable worker
+   ```
+   > [!NOTE]
+   > Use logs para monitorar erros `journalctl -u worker.service`.
