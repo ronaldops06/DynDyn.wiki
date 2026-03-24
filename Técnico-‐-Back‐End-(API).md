@@ -1,3 +1,17 @@
+# Geração Automatizada de Domínio (Scaffolder)
+Para a geração de todas as classes de forma automatizada, existe o projeto ApiScaffolder dentro da solução do projeto. Nele tem a template para cada uma das classes bases, com os métodos e propriedades, necessárias em todo o ciclo da aplicação.
+
+Este processo deve ser executado ao criar um novo domínio, não sendo possível utilizar para domínios já existentes, em uma possível alteração, por exemplo.
+
+Para executar basta seguir o procedimento abaixo:
+'''
+1. Via linha de comando, navegue para a pasta do projeto ApiScaffolder;
+2. Execute o comando: dotnet run <NomeDominio> <Alias> <Nome> <Pasta>
+    * NomeDominio: É de fato o nome que será utilizado na classe e arquivo;
+    * Alias: é utilizado no nome das variáveis onde este domínio será utilizado;
+    * Nome: é utilizado no nome em português do domínio, aplicado em comentários
+    * Pasta: referente a pasta onde o objeto gerado será colocado. Informar somente quando for um subdomínio;
+
 # Ciclo de Codificação
 A implementação de cada domínio segue o ciclo descrito a seguir, tendo como base o conceito DDD para implementação.
 

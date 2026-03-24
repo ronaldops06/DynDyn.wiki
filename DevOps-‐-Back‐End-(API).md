@@ -83,6 +83,8 @@ Para rodar sua aplicação de forma automática no Linux (iniciar com o sistema,
    Environment=DB_CONNECTION=Host=<host>;Username=<usuário banco>;Password=<senha banco>;D>Environment=Seconds=28800
    Environment=Issuer=ExemploIssuer
    Environment=Audience=ExemploAudience
+   Environment=SMTP_USER=<Usuário SMTP>
+   Environment=SMTP_PASS=<Senha SMTP>
 
    [Install]
    WantedBy=multi-user.target
