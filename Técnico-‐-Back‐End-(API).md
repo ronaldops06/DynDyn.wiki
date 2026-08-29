@@ -12,7 +12,17 @@ Para executar basta seguir o procedimento abaixo:
     * Nome: é utilizado no nome em português do domínio, aplicado em comentários
     * Pasta: referente a pasta onde o objeto gerado será colocado. Informar somente quando for um subdomínio;
 
-# Ciclo de Codificação
+## Alterações Necessárias
+
+### Api.Data
+#### Context
+Na classe já existente "SomniaContext", incluir os mapeamentos criados anteriormente.
+
+### Api.CrossCutting
+#### DependencyInjection
+Na classe já existente "ConfigureRepository" incluir a injeção de dependência para a interface e classe criada anteriormente.
+
+# Ciclo de Codificação Manual
 A implementação de cada domínio segue o ciclo descrito a seguir, tendo como base o conceito DDD para implementação.
 
 ## Ciclo 01: Camada Data

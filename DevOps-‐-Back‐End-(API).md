@@ -27,6 +27,20 @@ A|api.sagemoney.com.br|<IP Público da instância EC2 (AWS)>
 > [!WARNING]
 > Após a configuração acima pode demorar alguns minutos ou até horas para que o domínio esteja disponível (geralmente é rápido).
 
+## Serviço de E-mail
+
+Para o envio de email doi utilizado a plataforma [Brevo](https://app.brevo.com/).
+
+É configurado uma API na plataforma que deverá ser chamada para o envio do e-mail. Isso é feito seguindo os passos abaixo.
+
+1. Acessar área de configurações: Na engrenhagem de configurações (no lado superior direito da tela);
+
+2. Gerar chave da API: Em "SMTP & API" (menu esquerdo), aba "Chaves API e MCP" e no botão "Gere uma nova chave SMTP".
+
+3. Configurar um rementente: Em "Remetentes, Domínios e IPs dedicados", aba "Domínio", clicar no botão "Adicionar um domínio". Essa etapa vai solicitar para registrar os domínios no RegistroBR, foi utilizado a opção para que ele faça automaticamente.
+
+Após a configuração base utilizar a chave gerada no passo 2 e chamar a API do Brevo para envio do e-mail.
+
 ## Configurações no Servidor
 Para publicar a aplicação será necessário instalar o "dotnet" para rodar a aplicação internamente através do Kestrel e o "Nginx" para realizar o proxy reverso, disponibilizando-a externamente.
 
@@ -235,7 +249,10 @@ Para acompanhar a execução da pipeline, erros e status, deve-se acessar a aba 
 ## Configuração do Servidor SMTP
 
 É necessário um servidor SMTP para o envio de e-mails pelo back-end, estes são usados para configuração de cadastro de usuário ou recuperação de senha.
-Para isso foi utilizado o [Amazon SES Console](https://console.aws.amazon.com/ses).
+Para isso foi utilizao o [Brevo](https://account-app.brevo.com/).
+~~Para isso foi utilizado o [Amazon SES Console](https://console.aws.amazon.com/ses).~~
+
+
 
 # DevOps - Back-End (Worker)
 
